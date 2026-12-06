@@ -77,6 +77,24 @@ then open http://localhost:8138. Useful dev URLs (they skip the intro):
   architecture, the flat's furnishing, the ponds, the Conservatory, and what
   makes Hollow Knight fun.
 
+## Ideas
+
+- **Levels & exploration**
+  - Underwater level
+  - Add the Barbican art museum
+  - Add more exploration
+  - Unlock dash so you can go back (backtracking)
+- **Movement & abilities**
+  - Double jump
+  - Dive in water
+  - Turn in mid-air for the wall jump
+  - Make the slide a bit shorter
+- **Art, 3D flat & polish**
+  - Make the 3D flat look more realistic
+  - Fix the 3D glitch when leaving the flat
+  - Add more Finnish art
+  - Add more cartouches to the Barbican
+
 ## Acknowledgements
 
 The Barbican Estate (Chamberlin, Powell and Bon, 1965–76) and its residents;
