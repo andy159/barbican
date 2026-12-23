@@ -1,37 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE BARBICAN · TYPE 20 FLAT</title>
-<style>
-  :root{
-    --night:#0a0d1c; --line-yellow:#ffd95e; --warm:#e8ecf5;
-  }
-  html,body{margin:0;height:100%;background:var(--night);color:var(--warm);
-    font-family:"Courier New",monospace;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;gap:10px;}
-  #frame{position:relative;line-height:0;border:1px solid #243052;}
-  canvas{width:min(96vw,960px);aspect-ratio:320/180;
-    image-rendering:pixelated;image-rendering:crisp-edges;background:#cdd9e2;
-    cursor:crosshair;}
-  #hud{font-size:12px;letter-spacing:.08em;color:#7e8aa8;text-transform:uppercase;}
-  #hud b{color:var(--line-yellow);font-weight:normal;}
-  #prompt{position:absolute;left:0;right:0;bottom:12%;text-align:center;
-    font-size:14px;letter-spacing:.12em;color:var(--warm);
-    text-shadow:0 1px 2px rgba(10,13,28,.8);pointer-events:none;
-    text-transform:uppercase;}
-  #keymark{position:absolute;top:6px;right:8px;font-size:12px;
-    letter-spacing:.1em;color:var(--line-yellow);pointer-events:none;
-    text-shadow:0 1px 2px rgba(10,13,28,.8);}
-  #title{font-size:13px;letter-spacing:.35em;color:var(--warm);}
-  #title span{color:var(--line-yellow);}
-</style>
-</head>
-<body>
-<div id="title">THE <span>BARBICAN</span> · TYPE 20 FLAT</div>
-<div id="frame"><canvas id="c" width="320" height="180"></canvas><div id="prompt"></div><div id="keymark"></div></div>
-<div id="hud"><b>CLICK</b> to look · <b>WASD</b> move · <b>E</b> interact · <b>ESC</b> release</div>
-<script type="module" src="flat/main.js"></script>
-</body>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Barbican · Type 20</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #141816;
+      color: #f6f0dd;
+      font:
+        14px system-ui,
+        sans-serif;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100dvh;
+      touch-action: none;
+      cursor: grab;
+    }
+    #dot,
+    #prompt,
+    #loading {
+      position: fixed;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    #loading {
+      top: 50%;
+    }
+    #dot {
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 3px #0009;
+    }
+    #prompt {
+      top: 84%;
+      max-width: 90vw;
+      background: #151b18ed;
+      padding: 10px 16px;
+      text-align: center;
+      border-left: 3px solid #f7c623;
+    }
+    #prompt:empty,
+    #keymark:empty {
+      display: none;
+    }
+    footer,
+    #keymark {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      padding: 13px 19px;
+      background: #111916cb;
+      font: 12px monospace;
+      letter-spacing: 0.045em;
+      pointer-events: none;
+    }
+    #keymark {
+      bottom: auto;
+      top: 0;
+      color: #ffd457;
+    }
+    b {
+      color: #f7c623;
+      font-weight: 500;
+    }
+    dialog {
+      background: #1c211f;
+      color: #fff9e8;
+      max-width: 94vw;
+      padding: 18px 18px 14px;
+      border: 0;
+      box-shadow: 0 12px 64px #0006;
+    }
+    dialog::backdrop {
+      background: #0b110fe8;
+    }
+    dialog canvas {
+      max-width: 86vw;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      cursor: default;
+      margin: auto;
+    }
+    h2 {
+      margin: 14px 0 4px;
+      font:
+        24px Georgia,
+        serif;
+    }
+    small {
+      color: #d0cbbd;
+    }
+    button {
+      float: right;
+      background: none;
+      border: 1px solid #817d71;
+      color: inherit;
+      margin: 15px 0 0 20px;
+      padding: 8px;
+      cursor: pointer;
+    }
+  </style>
+  <canvas id="c" aria-label="Walk through the flat"></canvas>
+  <div id="loading">Entering the flat…</div>
+  <div id="dot" hidden></div>
+  <div id="prompt" role="status"></div>
+  <div id="keymark"></div>
+  <footer>
+    <b>WASD</b> move　 <b>Drag / arrows</b> look　 <b>Click</b> capture mouse　 <b>E</b> interact　
+    <b>Esc</b> release
+  </footer>
+  <dialog>
+    <canvas id="picture"></canvas><button>Close · E</button>
+    <h2></h2>
+    <small></small>
+  </dialog>
+  <script type="module" src="./flat/main.js"></script>
 </html>

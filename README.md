@@ -18,7 +18,9 @@ build step. 320×180 pixels, 60Hz fixed timestep, one painted yellow line.
 | **← → / A D** | move |
 | **Z / J / Space** | jump — hold into a wall to slide, jump again to kick off |
 | **X / K** | dash *(once you've earned it)* |
-| **E** | interact *(inside the flat)* |
+| **WASD** | walk inside the flat |
+| **Drag / arrow keys** | look around the flat, or click for mouse look and press **Esc** to release |
+| **E** | interact, inspect a picture or close the viewer |
 | **R** | respawn at your last bench |
 | **`** | debug overlay |
 
@@ -29,8 +31,10 @@ Benches save your progress. Any key skips the cinematics.
 - **The Estate Route** — highwalks, Gilbert Bridge, a wall-jump climb through
   the inside of Cromwell Tower (floors 03–43), and a key on the roof.
 - **A 3D interlude** — unlock a Wallside flat and walk it in first person: a
-  faithfully furnished Type 20 with mid-century pieces, paintings by Finnish
-  artists, openable drawers, and something you'll need in the kitchen.
+  [Type 20-inspired home](docs/type20.md) with a walkable balcony, nine
+  framed pictures, sliding cupboards and something you'll need in the kitchen.
+  The interior uses WebGL 2. Aim the centre dot at a picture and press **E**
+  to see it up close.
 - **The central ponds** — island-hopping over waist-deep water, fountains,
   ducks, a heron on St Giles', and a cascade.
 - **The Arts Centre** — the flytower climb, the Martini Bar, and Cinema 1,
@@ -44,7 +48,7 @@ Benches save your progress. Any key skips the cinematics.
 
 ## Run it locally
 
-Any static file server from the repo root:
+Use a static file server from the repo root. Run `node tools/verify-flat.mjs` to check room access, interactions and the kitchen puzzle.
 
 ```bash
 python3 -m http.server 8138

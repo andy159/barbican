@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="740" viewBox="0 0 960 740">
+<defs>
+<filter id="brush"><feTurbulence type="fractalNoise" baseFrequency=".022 .073" numOctaves="4" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="21" xChannelSelector="R" yChannelSelector="B"/></filter>
+<radialGradient id="fruit" cx=".34" cy=".25" r=".68"><stop stop-color="#ded980"/><stop offset=".62" stop-color="#9d9b44"/><stop offset="1" stop-color="#53512a"/></radialGradient>
+<g id="apple"><path fill="url(#fruit)" stroke="#5c4527" stroke-width="6" d="M0 -70 C90 -124 125 -24 77 56 Q62 95 -7 81 Q-87 93 -96 -14 Q-90 -101 0 -70"/><path fill="none" stroke="#59422a" stroke-width="10" d="M-21 -97 L2 -52 L23 -56"/><path fill="#f6ecc3" d="M-60 -36 l29 -13 -15 15 -17 19"/></g>
+</defs>
+<rect width="960" height="740" fill="#c2ae8b"/><g filter="url(#brush)">
+<path fill="#dacbad" d="M20 25L900 0 973 432 2 510Z"/><path fill="#9b6647" d="M0 432L960 350V740H0Z"/>
+<path fill="#473324" d="M124 497L794 410 852 442 320 577Z"/><path fill="#eee4ca" d="M122 465L596 383 848 428 349 546Z"/>
+<use href="#apple" x="466" y="345"/><use href="#apple" x="625" y="381"/><use href="#apple" x="331" y="416"/>
+<path stroke="#c6a17d" stroke-width="12" d="M28 578L274 563M522 597L866 507M165 649L390 628"/></g></svg>
