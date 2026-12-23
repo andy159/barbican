@@ -1,7 +1,6 @@
 // THE BARBICAN · flat interior — tiny first-person WebGL engine.
 // Vanilla ES module, raw WebGL1 (WebGL2 works too — only GL1 features used).
-import { furnish } from './furniture.js';
-import { bakeLight, lighting } from './light.js';
+// Renders colored AABBs at 320×180 with directional sun + ambient + haze fog.
 
 // ------------------------------------------------------------------ utilities
 
@@ -61,15 +60,28 @@ attribute vec3 aNor;
 attribute vec3 aCol;
 uniform mat4 uProj;
 uniform mat4 uView;
-varying vec3 vCol, vPos, vNor;
+uniform vec3 uSun;       // direction toward the sun
+uniform float uAmb;
+uniform float uSunI;
+varying vec3 vCol;
 varying float vDist;
 void main() {
   vec4 vp = uView * vec4(aPos, 1.0);
   gl_Position = uProj * vp;
-  vCol = aCol;
-  vPos = aPos;
-  vNor = aNor;
+  float sun = max(dot(aNor, uSun), 0.0);
+  float bounce = max(dot(aNor, vec3(0.0, -1.0, 0.25)), 0.0) * 0.10; // floor bounce
+  vCol = aCol * (uAmb + uSunI * sun + bounce);
   vDist = -vp.z;
+}`;
+
+const SCENE_FS = `
+precision mediump float;
+varying vec3 vCol;
+varying float vDist;
+uniform vec3 uHaze;
+void main() {
+  float fog = clamp((vDist - 14.0) / 110.0, 0.0, 0.8);
+  gl_FragColor = vec4(mix(vCol, uHaze, fog), 1.0);
 }`;
 
 const SKY_VS = `
@@ -125,19 +137,14 @@ function program(gl, vs, fs) {
 // --------------------------------------------------------------- mesh builder
 
 // Emit the 6 faces of an AABB as CCW-outward triangles with flat normals.
-function buildMesh(boxes, interior = false) {
+function buildMesh(boxes) {
   const verts = [];
   const push = (p, n, c) => verts.push(p[0], p[1], p[2], n[0], n[1], n[2], c[0], c[1], c[2]);
   const quad = (v0, v1, v2, v3, n, c) => {
     push(v0, n, c); push(v1, n, c); push(v2, n, c);
     push(v0, n, c); push(v2, n, c); push(v3, n, c);
   };
-  if (interior) {
-    boxes = boxes.slice();
-    furnish(boxes, push, hexToRgb);
-  }
   for (const entry of boxes) {
-    if (entry.hidden) continue;
     const [a, b, c0, d, e, f] = entry.box;
     // entry.rgb (raw array, values may exceed 1.0 for emissive-hot surfaces)
     // takes precedence over entry.color hex
@@ -177,18 +184,18 @@ function moveAxis(pos, axis, delta, solids) {
 // --------------------------------------------------------------------- engine
 
 export function createEngine(canvas, scene) {
-  const gl = canvas.getContext('webgl', { antialias: true })
-    || canvas.getContext('experimental-webgl', { antialias: true });
+  const gl = canvas.getContext('webgl', { antialias: false })
+    || canvas.getContext('experimental-webgl', { antialias: false });
   if (!gl) throw new Error('WebGL not supported');
 
   // programs
-  const sceneProg = program(gl, SCENE_VS, lighting);
+  const sceneProg = program(gl, SCENE_VS, SCENE_FS);
   const skyProg = program(gl, SKY_VS, SKY_FS);
   const U = (p, n) => gl.getUniformLocation(p, n);
   const su = {
     proj: U(sceneProg, 'uProj'), view: U(sceneProg, 'uView'),
-    sun: U(sceneProg, 'uSun'), eye: U(sceneProg, 'uEye'),
-    contact: U(sceneProg, 'contact'), haze: U(sceneProg, 'uHaze'),
+    sun: U(sceneProg, 'uSun'), amb: U(sceneProg, 'uAmb'),
+    sunI: U(sceneProg, 'uSunI'), haze: U(sceneProg, 'uHaze'),
   };
   const ku = {
     fwd: U(skyProg, 'uFwd'), right: U(skyProg, 'uRight'), up: U(skyProg, 'uUp'),
@@ -197,13 +204,11 @@ export function createEngine(canvas, scene) {
   };
 
   // scene mesh
-  const meshData = buildMesh(scene.boxes, true);
+  const meshData = buildMesh(scene.boxes);
   const vertCount = meshData.length / 9;
   const meshBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf);
   gl.bufferData(gl.ARRAY_BUFFER, meshData, gl.STATIC_DRAW);
-
-  bakeLight(gl, program, meshBuf, vertCount, scene.boxes);
 
   // sky fullscreen triangle
   const skyBuf = gl.createBuffer();
@@ -286,18 +291,7 @@ export function createEngine(canvas, scene) {
         if (it.deco) entries.push(...it.deco);
         continue;
       }
-      const front = currentBox(it);
-      entries.push({ box: front, color: it.color });
-      if (it.id.startsWith('kd')) {
-        const [, , z0, x, , z1] = front;
-        entries.push({ box: [x,.704,z0+.08,x+.027,.734,z1-.08], color:'#794524' });
-        for (const z of [z0+.008, z1-.02])
-          entries.push({ box: [x-.33,.63,z,x-.02,.763,z+.012], color:'#c8a47c' });
-      }
-      if (it.id==='sb_l' || it.id==='sb_r') {
-        const x = it.id==='sb_l' ? front[0]+.06 : front[3]-.08;
-        entries.push({ box: [x,.32,front[5],x+.023,.57,front[5]+.03], color:'#54311e' });
-      }
+      entries.push({ box: currentBox(it), color: it.color });
       if (it.t > 0.85 && it.reveal) entries.push(...it.reveal);
     }
     const data = buildMesh(entries);
@@ -529,8 +523,8 @@ export function createEngine(canvas, scene) {
     gl.uniformMatrix4fv(su.proj, false, proj);
     gl.uniformMatrix4fv(su.view, false, view);
     gl.uniform3fv(su.sun, sunDir);
-    gl.uniform3fv(su.eye, eye);
-    gl.uniform1i(su.contact, 1);
+    gl.uniform1f(su.amb, scene.ambient);
+    gl.uniform1f(su.sunI, scene.sunIntensity);
     gl.uniform3fv(su.haze, horizon);
     gl.drawArrays(gl.TRIANGLES, 0, vertCount);
 

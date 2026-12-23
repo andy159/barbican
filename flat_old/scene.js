@@ -98,7 +98,6 @@ const QUARRY = '#9e4a3a';
 const YELLOW = '#f7c623';
 
 const boxes = [];
-const collider = box => boxes.push({box, solid:true, hidden:true});
 
 // ------------------------------------------------------------------- floors
 
@@ -195,9 +194,9 @@ boxes.push(B([-2.43, 1.3, -1.55, -2.425, 1.5, -1.15], WHITE, false));
 // ---- living: Hille sofa (west wall), String shelving, rug, coffee table,
 //      Eames lounge + ottoman, G-Plan sideboard w/ Braun SK6, dining set + PH5
 // Hille sofa — oatmeal wool on low teak rail
-collider([-5.71, 0, 1.15, -4.86, 0.12, 3.1]);
-collider([-5.71, 0.12, 1.15, -4.86, 0.45, 3.1]);
-collider([-5.71, 0.45, 1.15, -5.42, 0.75, 3.1]);
+boxes.push(B([-5.71, 0, 1.15, -4.86, 0.12, 3.1], TEAK));
+boxes.push(B([-5.71, 0.12, 1.15, -4.86, 0.45, 3.1], OAT));
+boxes.push(B([-5.71, 0.45, 1.15, -5.42, 0.75, 3.1], '#cfc4b2'));
 // (the mustard screenprint moved to the study — the Finnish paintings section
 //  below hangs Lake Keitele over the sofa instead)
 // String shelving 2-bay, white ladders + teak shelves
@@ -207,6 +206,12 @@ boxes.push(B([-5.71, 0, 4.94, -5.68, 2.0, 4.98], '#e8e4da', false));
 for (const sy of [0.32, 0.82, 1.32, 1.72]) {
   boxes.push(B([-5.71, sy, 3.44, -5.44, sy + 0.04, 4.96], '#9a6a3c'));
 }
+boxes.push(B([-5.68, 0.86, 3.52, -5.47, 1.12, 4.12], PENGUIN, false));  // Penguin run
+boxes.push(B([-5.68, 0.86, 4.24, -5.47, 1.08, 4.78], OLIVE, false));
+boxes.push(B([-5.66, 1.36, 3.55, -5.52, 1.62, 3.7], '#9c5038', false)); // pottery trio
+boxes.push(B([-5.66, 1.36, 3.8, -5.5, 1.56, 3.95], OAT, false));
+boxes.push(B([-5.66, 1.36, 4.05, -5.54, 1.66, 4.18], '#9c5038', false));
+boxes.push(B([-5.67, 1.76, 4.3, -5.5, 1.9, 4.6], '#ece8e0', false));    // Rams radio
 // rya rug + coffee table + Penguin stack
 boxes.push(B([-4.5, 0, 2.35, -2.5, 0.025, 3.75], ORANGE, false));
 boxes.push(B([-4.3, 0, 2.75, -4.22, 0.28, 3.25], TEAK));
@@ -215,28 +220,50 @@ boxes.push(B([-4.35, 0.28, 2.7, -3.15, 0.34, 3.3], TEAK));
 boxes.push(B([-3.6, 0.34, 2.9, -3.44, 0.42, 3.12], PENGUIN, false));
 boxes.push(B([-3.58, 0.42, 2.92, -3.46, 0.47, 3.1], WHITE, false));
 // Eames lounge chair + ottoman
-collider([-2.6, 0, 2.5, -1.76, 0.4, 3.35]);
-collider([-2.6, 0.4, 2.5, -1.76, 0.62, 2.78]);
-collider([-2.56, 0.62, 2.52, -1.8, 0.95, 2.72]);
-collider([-2.5, 0, 3.5, -1.95, 0.24, 4.05]);
-collider([-2.5, 0.24, 3.5, -1.95, 0.4, 4.05]);
+boxes.push(B([-2.6, 0, 2.5, -1.76, 0.4, 3.35], LEATHER));               // seat
+boxes.push(B([-2.6, 0.4, 2.5, -1.76, 0.62, 2.78], ROSEWOOD));           // back shell
+boxes.push(B([-2.56, 0.62, 2.52, -1.8, 0.95, 2.72], LEATHER));          // headrest
+boxes.push(B([-2.5, 0, 3.5, -1.95, 0.24, 4.05], ROSEWOOD));             // ottoman base
+boxes.push(B([-2.5, 0.24, 3.5, -1.95, 0.4, 4.05], LEATHER));
 // G-Plan sideboard on north wall (carcass rear solid; doors are interactable)
 boxes.push(B([-4.7, 0.12, 0.87, -2.7, 0.75, 1.13], TEAK));              // carcass
 boxes.push(B([-4.66, 0, 0.9, -4.58, 0.12, 1.28], '#6f4527'));           // legs
 boxes.push(B([-2.82, 0, 0.9, -2.74, 0.12, 1.28], '#6f4527'));
 boxes.push(B([-4.72, 0.75, 0.85, -2.68, 0.79, 1.35], TEAK));            // top
 boxes.push(B([-4.35, 0.79, 0.92, -3.77, 0.94, 1.21], '#ece8e0', false)); // Braun SK6
+boxes.push(B([-4.35, 0.94, 0.92, -3.77, 0.99, 1.21], '#dfe5e8', false)); // perspex lid
 boxes.push(B([-3.5, 0.79, 0.95, -3.05, 0.83, 1.25], CHROME, false));    // drinks tray
+boxes.push(B([-3.4, 0.83, 1.02, -3.28, 1.05, 1.14], '#7a5a38', false)); // decanter
+boxes.push(B([-3.2, 0.83, 1.05, -3.12, 0.95, 1.13], CHROME, false));    // glasses
 boxes.push(B([-4.98, 0, 0.88, -4.63, 0.35, 1.21], LEATHER));            // LP crate
 boxes.push(B([-4.95, 0.35, 0.91, -4.66, 0.4, 1.18], ORANGE, false));    // sleeve tops
 boxes.push(B([-4.6, 0.02, 1.31, -4.34, 0.36, 1.34], ORANGE, false));    // propped sleeve
 // round teak dining table + 4 wishbone chairs + PH5 pendant
-collider([-4.15, 0, 4.45, -3.85, 0.69, 4.75]);
-collider([-4.55, 0.69, 4.05, -3.45, 0.73, 5.15]);
-for (const [x,z] of [[-4.21,3.6],[-4.21,5.18],[-4.97,4.39],[-3.45,4.39]])
-  collider([x,0,z,x+.42,.76,z+.42]);
-collider([-5.55, 0, 5.08, -5.15, 0.35, 5.48]);
-collider([-3.0, 0, 5.05, -2.62, 0.42, 5.43]);
+boxes.push(B([-4.15, 0, 4.45, -3.85, 0.69, 4.75], '#6f4527'));          // pedestal
+boxes.push(B([-4.55, 0.69, 4.05, -3.45, 0.73, 5.15], TEAK));            // top
+function wishbone(x0, z0, backSide) {
+  boxes.push(B([x0, 0, z0, x0 + 0.42, 0.44, z0 + 0.42], OAK));
+  const b = 0.08;
+  if (backSide === 'n') boxes.push(B([x0, 0.44, z0, x0 + 0.42, 0.76, z0 + b], OAK));
+  if (backSide === 's') boxes.push(B([x0, 0.44, z0 + 0.42 - b, x0 + 0.42, 0.76, z0 + 0.42], OAK));
+  if (backSide === 'w') boxes.push(B([x0, 0.44, z0, x0 + b, 0.76, z0 + 0.42], OAK));
+  if (backSide === 'e') boxes.push(B([x0 + 0.42 - b, 0.44, z0, x0 + 0.42, 0.76, z0 + 0.42], OAK));
+}
+wishbone(-4.21, 3.6, 'n');
+wishbone(-4.21, 5.18, 's');
+wishbone(-4.97, 4.39, 'w');
+wishbone(-3.45, 4.39, 'e');
+boxes.push(B([-4.02, 2.02, 4.58, -3.98, 2.5, 4.62], FRAME, false));     // PH5 flex
+boxes.push(B([-4.14, 1.9, 4.46, -3.86, 2.02, 4.74], '#ece8e0', false)); // top shade
+boxes.push(B([-4.25, 1.78, 4.35, -3.75, 1.9, 4.85], '#ece8e0', false)); // main shade
+boxes.push(B([-4.18, 1.74, 4.42, -3.82, 1.78, 4.78], '#c93b47', false)); // red inner
+// monstera in the window corner + Aalto stools
+boxes.push(B([-5.55, 0, 5.08, -5.15, 0.35, 5.48], '#b8674a'));          // terracotta pot
+boxes.push(B([-5.45, 0.35, 5.18, -5.25, 0.75, 5.38], '#3a5c2c', false)); // stems
+boxes.push(B([-5.66, 0.7, 4.95, -5.05, 1.35, 5.5], '#4f8a3d', false));  // leaf mass
+boxes.push(B([-5.4, 1.05, 5.0, -4.95, 1.3, 5.3], '#5f9c48', false));
+boxes.push(B([-3.0, 0, 5.05, -2.62, 0.42, 5.43], '#d9c49a'));           // stool pair
+boxes.push(B([-2.98, 0.42, 5.07, -2.64, 0.48, 5.41], LEATHER, false));  // black seat
 
 // ---- study: teak desk + DSW, Anglepoise, red Olivetti, Penguin wall,
 //      studio daybed, plan chest, rubber plant
@@ -244,31 +271,45 @@ boxes.push(B([1.46, 0.69, 2.2, 2.11, 0.73, 3.5], TEAK));                // desk 
 boxes.push(B([1.6, 0, 2.24, 2.09, 0.69, 2.56], TEAK));                  // pedestals
 boxes.push(B([1.6, 0, 3.14, 2.09, 0.69, 3.46], TEAK));
 boxes.push(B([1.6, 0.73, 2.85, 1.94, 0.85, 3.2], '#c93b47', false));    // Olivetti Valentine
-collider([0.95, 0, 2.6, 1.42, 0.44, 3.15]);
-collider([0.95, 0.44, 2.6, 1.07, 0.81, 3.15]);
+boxes.push(B([1.66, 0.85, 2.95, 1.88, 0.98, 2.97], WHITE, false));      // paper in platen
+boxes.push(B([1.82, 0.73, 2.42, 1.94, 0.78, 2.54], LEATHER, false));    // Anglepoise base
+boxes.push(B([1.86, 0.78, 2.45, 1.9, 1.06, 2.5], LEATHER, false));      // arm
+boxes.push(B([1.72, 1.02, 2.4, 1.88, 1.1, 2.55], LEATHER, false));      // shade
+boxes.push(B([0.95, 0, 2.6, 1.42, 0.44, 3.15], MUSTARD));               // Eames DSW seat
+boxes.push(B([0.95, 0.44, 2.6, 1.07, 0.81, 3.15], MUSTARD));            // shell back
 // Penguin book wall on study north wall
 boxes.push(B([-0.3, 0, 0.88, 1.5, 1.9, 1.1], '#9a6a3c'));               // shelf carcass
+boxes.push(B([-0.25, 0.15, 1.1, 1.45, 0.42, 1.13], PENGUIN, false));    // spine rows
+boxes.push(B([-0.25, 0.55, 1.1, 1.45, 0.82, 1.13], OLIVE, false));
+boxes.push(B([-0.25, 0.95, 1.1, 1.45, 1.22, 1.13], PENGUIN, false));
+boxes.push(B([-0.25, 1.35, 1.1, 1.45, 1.62, 1.13], '#5b6d8f', false));
 // studio daybed under the study window
 boxes.push(B([-0.75, 0, 4.72, 1.15, 0.18, 5.42], TEAK));                // frame
-collider([-0.75, 0.18, 4.72, 1.15, 0.5, 5.42]);
-collider([-0.75, 0.5, 4.72, -0.35, 0.68, 5.42]);
+boxes.push(B([-0.75, 0.18, 4.72, 1.15, 0.5, 5.42], OLIVE));             // cushions
+boxes.push(B([-0.75, 0.5, 4.72, -0.35, 0.68, 5.42], '#33422f'));        // bolster
 // plan chest (top drawer interactable)
 boxes.push(B([1.55, 0, 0.88, 2.12, 0.7, 1.46], '#5c3226'));
 boxes.push(B([1.6, 0.12, 1.46, 2.07, 0.14, 1.47], CHROME, false));      // pull strips
 boxes.push(B([1.6, 0.3, 1.46, 2.07, 0.32, 1.47], CHROME, false));
 // rubber plant by the partition
-collider([-0.85, 0, 1.35, -0.45, 0.4, 1.75]);
+boxes.push(B([-0.85, 0, 1.35, -0.45, 0.4, 1.75], '#ece8e0'));           // white pot
+boxes.push(B([-0.78, 0.4, 1.42, -0.52, 1.15, 1.68], '#2e5c34', false)); // ficus
 
 // ---- bedroom: low platform bed, bedside pair w/ mushroom lamps + Braun clock,
 //      Danish dresser under window, sliding wardrobe, leaning mirror, rug
 boxes.push(B([-5.71, 0, -3.55, -3.74, 0.22, -2.05], TEAK));             // platform
-collider([-5.66, 0.22, -3.5, -3.8, 0.42, -2.1]);
+boxes.push(B([-5.66, 0.22, -3.5, -3.8, 0.42, -2.1], '#f2ede1'));        // white linen
+boxes.push(B([-5.6, 0.42, -3.42, -5.2, 0.54, -2.18], WHITE, false));    // pillows
 boxes.push(B([-4.0, 0.42, -3.5, -3.8, 0.47, -2.1], MUSTARD, false));    // folded blanket
 boxes.push(B([-3.95, 0.47, -3.5, -3.85, 0.48, -2.1], OLIVE, false));    // olive stripe
 boxes.push(B([-5.3, 0.02, -2.0, -4.1, 0.045, -1.3], '#6b6b3a', false)); // bedside rug
 // bedside tables (drawers interactable)
 boxes.push(B([-5.66, 0, -4.05, -5.21, 0.5, -3.6], TEAK));               // north table
 boxes.push(B([-5.66, 0, -2.0, -5.21, 0.5, -1.55], TEAK));               // south table
+boxes.push(B([-5.52, 0.5, -3.92, -5.36, 0.62, -3.76], '#ece8e0', false)); // mushroom lamps
+boxes.push(B([-5.55, 0.62, -3.95, -5.33, 0.72, -3.73], '#f6f3ec', false));
+boxes.push(B([-5.52, 0.5, -1.87, -5.36, 0.62, -1.71], '#ece8e0', false));
+boxes.push(B([-5.55, 0.62, -1.9, -5.33, 0.72, -1.68], '#f6f3ec', false));
 boxes.push(B([-5.34, 0.5, -3.72, -5.26, 0.58, -3.64], LEATHER, false)); // Braun clock
 // Danish dresser under the north window; dish of keys (red herring) on top
 boxes.push(B([-5.35, 0, -4.71, -4.2, 0.8, -4.26], '#9a6a3c'));
@@ -289,17 +330,29 @@ boxes.push(B([-3.04, 0.06, -2.84, -2.66, 1.54, -2.835], CHROME, false));
 // ---- kitchen: Brooke Marine galley (drawers interactable), props
 boxes.push(B([-2.45, 0, -4.7, -1.87, 0.85, -2.7], KUNIT));              // base run
 boxes.push(B([-2.47, 0.85, -4.72, -1.83, 0.9, -2.68], TEAK));           // worktop
+for (const zc of [-2.95, -3.2, -3.45, -3.7]) {
+  boxes.push(B([-2.26, 0.9, zc - 0.09, -2.04, 0.916, zc + 0.09], FRAME, false));
+  boxes.push(B([-1.83, 0.76, zc - 0.03, -1.79, 0.82, zc + 0.03], WHITE, false));
+}
 boxes.push(B([-2.30, 0.9, -4.52, -1.98, 0.925, -3.96], '#b9bec2', false)); // sink
 boxes.push(B([-2.18, 0.925, -4.28, -2.10, 0.955, -4.20], '#d7dde0', false)); // Garchey
 boxes.push(B([-1.87, 0.78, -3.05, -1.55, 0.83, -2.78], TEAK));          // breakfast bar
 boxes.push(B([-0.65, 0, -4.7, -0.09, 2.2, -2.7], KUNIT));               // larder
 boxes.push(B([-2.45, 1.5, -4.7, -2.15, 2.1, -3.9], KUNIT, false));      // wall cabinet
 boxes.push(B([-2.45, 1.5, -3.8, -2.25, 1.54, -2.95], TEAK, false));     // open shelf
+boxes.push(B([-2.42, 1.54, -3.7, -2.3, 1.66, -3.5], WHITE, false));     // cups
+boxes.push(B([-2.42, 1.54, -3.4, -2.28, 1.62, -3.1], '#f2ede1', false)); // plates
+boxes.push(B([-2.24, 0.916, -3.05, -2.04, 1.08, -2.86], ORANGE, false)); // enamel kettle
+boxes.push(B([-2.2, 1.08, -3.0, -2.08, 1.12, -2.9], LEATHER, false));   // kettle handle
+boxes.push(B([-1.83, 0.83, -3.0, -1.6, 0.95, -2.82], '#d2622a', false)); // casserole pair
+boxes.push(B([-1.8, 0.95, -2.97, -1.63, 1.04, -2.85], '#d2622a', false));
 boxes.push(B([-2.35, 0.9, -4.68, -2.05, 1.12, -4.56], CHROME, false));  // toaster
-collider([-1.80, 0, -2.99, -1.50, 0.6, -2.79]);
-collider([-1.81, 0.6, -3.0, -1.49, 0.66, -2.78]);
+boxes.push(B([-1.80, 0, -2.99, -1.50, 0.6, -2.79], '#d9c49a'));         // Aalto stool
+boxes.push(B([-1.81, 0.6, -3.0, -1.49, 0.66, -2.78], '#e3d2ac'));
 boxes.push(B([-1.45, 2.15, -2.68, -1.2, 2.4, -2.655], WHITE, false));   // wall clock
 boxes.push(B([-1.36, 2.24, -2.655, -1.29, 2.31, -2.65], LEATHER, false));
+boxes.push(B([-1.6, 1.02, -4.85, -1.32, 1.1, -4.72], TEAK, false));     // fruit bowl on sill
+boxes.push(B([-1.55, 1.1, -4.82, -1.37, 1.18, -4.75], '#d2622a', false)); // oranges
 boxes.push(B([-1.85, 0.2, -3.45, -1.82, 0.6, -3.1], OAT, false));       // tea towel
 boxes.push(B([-1.85, 0.34, -3.45, -1.815, 0.42, -3.1], ORANGE, false)); // stripe
 
@@ -309,6 +362,8 @@ boxes.push(B([-5.71, 0, -0.85, -4.05, 0.55, -0.15], WHITE));            // batht
 boxes.push(B([-5.71, 0, 0.25, -5.25, 0.85, 0.72], WHITE));              // basin
 boxes.push(B([-4.55, 0, 0.25, -4.25, 0.42, 0.58], WHITE));              // wc pan
 boxes.push(B([-4.65, 0.42, 0.55, -4.15, 0.8, 0.75], WHITE));            // cistern
+boxes.push(B([-4.55, 0.8, 0.6, -4.25, 0.85, 0.72], '#ece8e0', false));  // fern pot
+boxes.push(B([-4.62, 0.85, 0.52, -4.18, 1.18, 0.75], '#4f8a3d', false)); // Boston fern
 boxes.push(B([-3.02, 0, -0.85, -2.55, 2.2, -0.5], '#e8e2d6'));          // airing cpd rear
 boxes.push(B([-3.32, 2.0, -0.85, -2.55, 2.2, -0.5], '#e8e2d6'));        // cpd head
 boxes.push(B([-5.71, 1.08, 0.26, -5.64, 1.62, 0.72], WHITE));           // mirror cab rear
@@ -328,8 +383,18 @@ boxes.push(B([-5.98, H, 5.53, 2.38, H + 0.22, 7.48], CONCRETE, false));
 // three terracotta geranium troughs hooked over the front
 for (const [ta, tb] of [[-5.3, -3.9], [-2.6, -1.2], [0.4, 1.8]]) {
   boxes.push(B([ta, 0.9, 7.12, tb, 1.16, 7.32], '#b8674a', false));
+  boxes.push(B([ta + 0.1, 1.16, 7.13, ta + 0.55, 1.34, 7.31], '#c93b47', false));
+  boxes.push(B([ta + 0.62, 1.16, 7.13, ta + 0.95, 1.3, 7.31], '#e87a9c', false));
+  boxes.push(B([ta + 1.02, 1.16, 7.13, tb - 0.05, 1.32, 7.31], '#f2ede1', false));
 }
 // bistro set on the quarry tiles + watering can
+boxes.push(B([-3.05, 0, 6.45, -2.95, 0.64, 6.75], FRAME, false));       // table leg
+boxes.push(B([-3.34, 0.64, 6.29, -2.66, 0.7, 6.91], '#f2ede1', false)); // white top
+boxes.push(B([-3.06, 0.7, 6.52, -2.96, 0.78, 6.62], WHITE, false));     // espresso cup
+boxes.push(B([-3.95, 0, 6.32, -3.52, 0.42, 6.72], FRAME, false));       // chairs
+boxes.push(B([-3.95, 0.42, 6.64, -3.52, 0.85, 6.72], TEAK, false));
+boxes.push(B([-2.48, 0, 6.32, -2.05, 0.42, 6.72], FRAME, false));
+boxes.push(B([-2.48, 0.42, 6.64, -2.05, 0.85, 6.72], TEAK, false));
 boxes.push(B([1.82, 0, 6.95, 2.08, 0.3, 7.18], '#a8adb0', false));      // watering can
 boxes.push(B([1.7, 0.12, 7.0, 1.82, 0.2, 7.12], '#a8adb0', false));     // spout
 
@@ -749,7 +814,9 @@ interactables.push({
 
 export const scene = {
   sky: { zenith: '#aecfe4', horizon: '#dce9ef' },
-  sunDir: [0.38, 0.325, 1],
+  sunDir: [0.25, 0.8, 0.5],
+  ambient: 0.66,
+  sunIntensity: 0.5,
   boxes,
   interactables,
   // one-shot zone hints (skipped/never shown once the named item is taken)
